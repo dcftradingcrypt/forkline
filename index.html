@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b28" />
+    <meta name="description" content="Forkline — Rewind an incident. Change one decision. Watch the same requests take two different futures. A browser-local systems simulator." />
+    <title>Forkline — Incident time machine</title>
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#experiment">実験へ移動 / Skip to experiment</a>
+    <header class="app-header">
+      <a class="brand" href="./" aria-label="Forkline home">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 29V18c0-6 5-10 11-10h11M18 8l11 11M29 8v11" /><circle cx="7" cy="29" r="3" /><circle cx="29" cy="8" r="3" /><circle cx="29" cy="19" r="3" /></svg>
+        <span>forkline<span class="brand-period">.</span></span>
+      </a>
+      <div class="brand-description"><span>INCIDENT TIME MACHINE</span><span data-i18n="tagline">障害の先に、別の未来を。</span></div>
+      <nav class="header-actions" aria-label="Experiment actions">
+        <span class="local-badge"><span class="local-dot" aria-hidden="true"></span><span data-i18n="localOnly">ブラウザ内で実行</span></span>
+        <button id="language" class="text-button language-button" type="button" aria-label="Switch language">EN</button>
+        <button id="help" class="icon-button" type="button" data-i18n-title="help" title="使い方とモデル" aria-label="使い方とモデル"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 2-2.5 3.7M12 16.2h.01"/></svg></button>
+        <a class="text-button source-link" href="https://github.com/dcftradingcrypt/forkline" target="_blank" rel="noopener" aria-label="GitHub source code">GitHub</a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <button id="import" class="text-button file-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 12v4h14v-4M10 3v9M6 7l4-4 4 4"/></svg><span data-i18n="import">読込</span></button>
+        <input id="import-file" type="file" accept="application/json,.json,.forkline" hidden />
+        <button id="export" class="text-button file-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 12v4h14v-4M10 2v10M6 8l4 4 4-4"/></svg><span data-i18n="export">保存</span></button>
+        <button id="share" class="button button-dark" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4.5h4v4M15.5 4.5l-8 8M8 5H4.5v11h11V12"/></svg><span data-i18n="share">実験を共有</span></button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <section class="experiment-intro" aria-labelledby="scenario-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="eyebrow">同じリクエスト。二つの未来。</span></p>
+          <h1 id="scenario-title">小さな遅れが、障害に変わる。</h1>
+          <p id="scenario-description" class="scenario-description">障害を起こし、時間を戻し、一つの設計を変える。二つのシステムを同じ条件で比べてみよう。</p>
+        </div>
+        <div class="scenario-picker">
+          <span class="field-eyebrow" data-i18n="chooseScenario">実験を選ぶ</span>
+          <div id="scenario-list" class="scenario-list" role="group" aria-label="Scenario">
+            <button type="button" class="scenario-button active" data-scenario="surge"><span>アクセス急増</span></button>
+            <button type="button" class="scenario-button" data-scenario="retry"><span>再試行の嵐</span></button>
+            <button type="button" class="scenario-button" data-scenario="outage"><span>DBの遅延</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="experiment" class="experiment" aria-label="Synchronized simulation">
+        <div class="simulation-panel">
+          <div class="stage-topline">
+            <div class="stage-title"><span class="live-indicator" aria-hidden="true"></span><span data-i18n="stageTitle">PARALLEL WORLDS</span><span class="stage-title-divider">/</span><span id="simulation-state" data-i18n="simulatedTraffic">モデル上のリクエスト</span></div>
+            <div class="stage-key"><span><i class="key-dot success-dot"></i><span data-i18n="completed">完了</span></span><span><i class="key-dot queue-dot"></i><span data-i18n="waiting">待機</span></span><span><i class="key-dot failed-dot"></i><span data-i18n="failed">失敗</span></span></div>
+          </div>
+
+          <div class="worlds">
+            <article class="world world-baseline">
+              <header class="world-header"><div class="world-title-group"><span class="world-index">A</span><div><h2 id="baseline-label" data-i18n="originalWorld">元の設計</h2><p id="baseline-status" data-i18n="originalWorldCaption">変更を加えない未来</p></div></div><span class="world-tag baseline-tag" data-i18n="baseline">BASELINE</span></header>
+              <div class="world-canvas-wrap"><canvas id="world-baseline" aria-label="元の設計のリクエストとサーバー状態"></canvas><div class="canvas-floor-label"><span class="floor-corner" aria-hidden="true"></span><span data-i18n="requestFlow">REQUEST FLOW</span></div></div>
+              <div id="baseline-stats" class="world-stats" aria-live="off"><div class="stat stat-primary"><span class="stat-label" data-i18n="successRate">完了率</span><strong class="stat-value">—<small>%</small></strong></div><div class="stat"><span class="stat-label" data-i18n="latency">p95 応答時間</span><strong class="stat-value">—<small>ms</small></strong></div><div class="stat"><span class="stat-label" data-i18n="failedRequests">失敗した要求</span><strong class="stat-value">—</strong></div></div>
+            </article>
+            <div class="world-split" aria-hidden="true"><span class="split-line"></span><span class="split-symbol"><svg viewBox="0 0 24 24"><path d="M5 12h14M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></span><span class="split-line"></span></div>
+            <article class="world world-variant">
+              <header class="world-header"><div class="world-title-group"><span class="world-index">B</span><div><h2 id="variant-label" data-i18n="changedWorld">変更した設計</h2><p id="variant-status" data-i18n="changedWorldCaption">一つの判断で変わる未来</p></div></div><span class="world-tag variant-tag" data-i18n="variant">YOUR FORK</span></header>
+              <div class="world-canvas-wrap"><canvas id="world-variant" aria-label="変更した設計のリクエストとサーバー状態"></canvas><div class="canvas-floor-label"><span class="floor-corner" aria-hidden="true"></span><span data-i18n="requestFlow">REQUEST FLOW</span></div></div>
+              <div id="variant-stats" class="world-stats" aria-live="off"><div class="stat stat-primary"><span class="stat-label" data-i18n="successRate">完了率</span><strong class="stat-value">—<small>%</small></strong></div><div class="stat"><span class="stat-label" data-i18n="latency">p95 応答時間</span><strong class="stat-value">—<small>ms</small></strong></div><div class="stat"><span class="stat-label" data-i18n="failedRequests">失敗した要求</span><strong class="stat-value">—</strong></div></div>
+            </article>
+          </div>
+
+          <div class="comparison-strip"><div class="comparison-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V9c0-3 2-5 5-5h9M13 4l6 6M19 4v6"/><circle cx="5" cy="19" r="2"/></svg></div><p id="comparison-summary" data-i18n="comparisonEmpty">同じリクエストが、異なる結果にたどり着く。</p><span class="comparison-note" data-i18n="matchedTraffic">同一の入力・乱数・障害</span></div>
+        </div>
+
+        <aside class="control-panel" aria-label="Change the alternate world">
+          <div class="control-panel-header"><div><p class="field-eyebrow" data-i18n="intervention">INTERVENTION</p><h2 data-i18n="changeTheFuture">未来を変える</h2></div><span class="control-world">B</span></div>
+          <p class="control-intro" data-i18n="controlIntro">右の設計を変えて、同じ障害をもう一度。</p>
+          <div class="branch-notice"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 16V5M5 9c0 4 8 1 8 5M3 5h4M11 14h4"/></svg><span data-i18n="changeStarts">変更の開始</span><strong id="branch-label">12.0 s</strong></div>
+          <div id="controls" class="controls"><p class="initial-control-note" data-i18n="controlsLoading">設計パラメータを準備中…</p></div>
+          <div class="control-actions">
+            <button id="apply-fix" type="button" class="button button-amber"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2L4 11h6l-1 7 7-10h-6l1-6Z"/></svg><span data-i18n="applyFix">改善案を適用</span></button>
+            <div class="secondary-actions"><button id="inject-fault" type="button" class="button button-subtle"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2L5 11h5l-1 7 6-10h-5l1-6Z"/></svg><span data-i18n="injectFault">障害を起こす</span></button><button id="branch-here" type="button" class="button button-subtle"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 16V7c0-3 2-4 5-4h5M11 3l4 4M15 3v4"/></svg><span data-i18n="branchHere">ここで分岐</span></button></div>
+          </div>
+          <p class="model-note"><span class="note-icon" aria-hidden="true">i</span><span data-i18n="modelNote">学習用のシミュレーションです。実サービスの性能予測ではありません。</span></p>
+        </aside>
+
+        <div class="transport">
+          <div class="transport-buttons"><button id="play" type="button" class="play-button" aria-label="再生 / Play"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z" /></svg><span data-i18n="play">再生</span></button><button id="restart" type="button" class="icon-button restart-button" aria-label="最初から / Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7.5M4 4v6h6"/></svg></button><select id="speed" class="speed-select" aria-label="再生速度 / Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+          <div class="timeline-wrapper"><div class="timeline-top"><span class="timeline-caption" data-i18n="sharedTimeline">一つの時間軸、二つの結果</span><span id="time-label" class="time-label">00:00 <span>/ 01:00</span></span></div><div class="timeline-track"><div class="timeline-events" id="timeline-events" aria-hidden="true"></div><input id="timeline" type="range" min="0" max="60" step="0.05" value="0" aria-label="シミュレーションの時刻 / Simulation time" /></div><div class="timeline-ticks" aria-hidden="true"><span>0 s</span><span>15 s</span><span>30 s</span><span>45 s</span><span>60 s</span></div></div>
+          <div class="timeline-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 4 7 7 2-7 2-4 7-3-7-6-2 6-2Z"/></svg><span data-i18n="timelineTip">時間を戻して、<br>分かれ道を見つけよう。</span></div>
+        </div>
+      </section>
+
+      <section id="request-inspector" class="request-inspector" aria-labelledby="request-inspector-title">
+        <div class="inspector-heading"><div class="inspector-title"><div><h2 id="request-inspector-title" data-i18n="requestInspector">一つのリクエストを追う</h2><p data-i18n="requestInspectorIntro">同じリクエストが通った、二つの経路。</p></div></div><label class="request-picker"><span data-i18n="request">REQUEST</span><select id="request-select" aria-label="追跡するリクエスト / Request to inspect"><option value="">リクエストを選択</option></select></label></div>
+        <div class="trace-pair"><div class="trace-column"><div class="trace-column-title"><span class="trace-letter">A</span><span data-i18n="originalWorld">元の設計</span></div><div id="trace-baseline" class="trace-body"><p class="trace-empty" data-i18n="traceEmpty">実験を再生すると、要求の足跡を確認できます。</p></div></div><div class="trace-column"><div class="trace-column-title"><span class="trace-letter trace-letter-variant">B</span><span data-i18n="changedWorld">変更した設計</span></div><div id="trace-variant" class="trace-body"><p class="trace-empty" data-i18n="traceEmpty">実験を再生すると、要求の足跡を確認できます。</p></div></div></div>
+      </section>
+      <footer class="app-footer"><span>FORKLINE <span class="footer-separator">/</span> <span data-i18n="footerTagline">小さな変更から、因果をたどる。</span></span><span data-i18n="footerPrivacy">アカウント不要 · データの外部送信なし · オープンソース</span></footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

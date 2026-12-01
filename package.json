@@ -1,0 +1,17 @@
+{
+  "name": "forkline",
+  "version": "1.0.0",
+  "description": "Rewind an incident. Change one thing. Watch the same request take two different futures.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "verify": "npm run check && npm test && npm run build"
+  },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/dcftradingcrypt/forkline.git" }
+}

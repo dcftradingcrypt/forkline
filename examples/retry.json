@@ -1,0 +1,50 @@
+{
+  "format": "forkline",
+  "version": 1,
+  "config": {
+    "version": 1,
+    "seed": 73,
+    "duration": 60,
+    "branchAt": 12,
+    "workload": {
+      "baseRps": 24,
+      "peakRps": 32,
+      "burstStart": 12,
+      "burstEnd": 35
+    },
+    "fault": {
+      "start": 17,
+      "end": 30,
+      "slowdown": 7
+    },
+    "baseline": {
+      "workers": 16,
+      "dbConnections": 4,
+      "serviceMs": 45,
+      "dbMs": 95,
+      "queueLimit": 140,
+      "timeoutMs": 900,
+      "maxRetries": 4,
+      "retryDelayMs": 30,
+      "jitter": false,
+      "circuitBreaker": false
+    },
+    "variant": {
+      "workers": 16,
+      "dbConnections": 4,
+      "serviceMs": 45,
+      "dbMs": 95,
+      "queueLimit": 20,
+      "timeoutMs": 1500,
+      "maxRetries": 1,
+      "retryDelayMs": 750,
+      "jitter": true,
+      "circuitBreaker": false
+    }
+  },
+  "view": {
+    "scenarioId": "retry",
+    "time": 10,
+    "language": "en"
+  }
+}
